@@ -25,6 +25,7 @@ import json
 import math
 import time as time_module
 import sys
+import getpass
 import textwrap
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -1307,9 +1308,8 @@ if __name__ == "__main__":
     use_llm = "--no-llm" not in sys.argv
 
     if use_llm and "OPENROUTER_API_KEY" not in os.environ:
-        print("⚠️  OPENROUTER_API_KEY not set.  Use --no-llm for heuristic mode, or:")
-        print("   export OPENROUTER_API_KEY=sk-or-v1-...")
-        print()
-        use_llm = False
+        os.environ["OPENROUTER_API_KEY"] = getpass.getpass("Enter API Key: ")
+    if use_llm and "OPENROUTER_MODEL" not in os.environ:
+        os.environ["OPENROUTER_MODEL"] = input("Enter Model: ")
 
     run_demo(use_llm=use_llm)
